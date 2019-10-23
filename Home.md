@@ -8,38 +8,7 @@
 - Maven dùng khái niệm Project Object Model (POM) để mô tả việc build project, các thành phần phụ thuộc và các module. Nó định nghĩa trước các target cho việc khai báo task, trình biên dịch, đóng gói và thứ tự hoạt động để mọi việc diến ra tốt nhất.
 - Trong mỗi project Maven tạo ra một file .pom, trong file này định nghĩa ra những task như task khi chạy test, tas khi build và khi chạy Maven sẽ dựa vào những định nghĩa này để thao tác với project.
 - Ví dụ file.pom
-+
-<!-- .pom -->
-<project>
-  <!-- model version is always 4.0.0 for Maven 2.x POMs -->
-  <modelVersion>4.0.0</modelVersion>
-
-  <!-- project coordinates, i.e. a group of values which
-       uniquely identify this project -->
-
-  <groupId>com.mycompany.app</groupId>
-  <artifactId>my-app</artifactId>
-  <version>1.0</version>
-
-  <!-- library dependencies -->
-
-  <dependencies>
-    <dependency>
-
-      <!-- coordinates of the required library -->
-
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>3.8.1</version>
-
-      <!-- this dependency is only used for running and compiling tests -->
-
-      <scope>test</scope>
-
-    </dependency>
-  </dependencies>
-</project>
-+
+https://maven.apache.org/pom.html
 
 # 3. Tại Sao cần Maven?
 - Khi một project do nhiều nhóm phát triển ví dụ có 2 team cùng tham gia dự án, 2 team đó ở 2 quốc gia khác nhau vì thế chúng ta luôn cần có một sự liên lạc để thông nhất trong việc lập trình vì thế phải có một cái chuẩn nào đó để tất cả mọi người cùng tuân theo, như trong việc sử dụng những thư viện nào, version của thư viện tất cả những thứ như vậy đều được Maven quản lý.
@@ -47,3 +16,17 @@
 
 # 4. Cài đặt Maven
 https://maven.apache.org/guides/getting-started/windows-prerequisites.html
+
+# 5. Khởi tạo một Project Java bằng Maven
+Tạo Project:
+`mvn archetype:generate -DgroupId=com.mycompany.app `
+    `-DartifactId=my-app `
+    `-DarchetypeArtifactId=maven-archetype-quickstart `
+    `-DinteractiveMode=false`
+Tham số :
+
+groupId: thường đặt theo tên của tổ chức hoặc nhóm tạo ra dự án
+artifactId: thường lấy theo tên viết tắt của dự án.
+archetypeArtifactId: là loại dự án sẽ được tạo, Maven cung cấp nhiều kiểu mẫu có sẵn cho người dùng lựa chọn khi khởi tạo.
+Kết quả: ta sẽ thu được một project với kiến trúc như sau:
+![](https://s3-ap-southeast-1.amazonaws.com/kipalog.com/43ea0bfeaa14d3a7444b9d57bc794f4f6759aa44.jpg_v50nozeo9s)
